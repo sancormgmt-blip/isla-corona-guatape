@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isla Corona · Guatapé · propuesta 2027</title>
+<meta name="description" content="Propuesta de Sancor MGMT para Casa Corona: una isla de agua dulce sobre el embalse Peñol-Guatapé. No es material oficial.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Isla Corona · Guatapé">
+<meta property="og:description" content="Propuesta de Sancor MGMT para Casa Corona. No es material oficial.">
+<meta property="og:image" content="https://sancormgmt-blip.github.io/isla-corona-guatape/img/aerea.jpg">
+<meta name="theme-color" content="#0C2340">
+<style>
+@font-face{font-family:"Anton";src:url(fonts/Anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0C2340;--sol:#FFC72C;--gris:#D6DDE6;--m:60px;--legal:64px;--ease:cubic-bezier(.23,1,.32,1);--H:100vh}
+@supports (height:100svh){:root{--H:100svh}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy);-webkit-text-size-adjust:100%}
+body{font-family:"Archivo",Arial,sans-serif;color:#fff;background:var(--navy);line-height:1.35;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,.hora,.num{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.2}
+h1,h2{color:var(--sol);text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+section{position:relative}
+.escena{position:relative;min-height:var(--H);display:flex;flex-direction:column;overflow:hidden}
+.cuadro{position:relative;flex:1;min-height:0}
+.fondo{position:absolute;inset:0}
+.velo{position:absolute;inset:0;pointer-events:none}
+.hora{position:absolute;z-index:3;left:var(--m);top:30px;font-size:24px;color:var(--sol);line-height:1.2}
+.oscura{color:var(--navy)}
+.cuerpo{font-size:20px;font-weight:500;text-wrap:pretty}
+.legal{position:relative;z-index:5;min-height:var(--legal);display:flex;justify-content:space-between;align-items:center;gap:24px;padding:10px var(--m);background:var(--navy);font-size:14px;color:var(--gris);line-height:1.4}
+.legal p:last-child{text-align:right}
+
+/* 1 Isla */
+#isla .escena{height:var(--H);min-height:0}
+#isla .titular{position:absolute;z-index:3;left:var(--m);bottom:44px}
+#isla .titular img{width:180px;height:auto;margin-bottom:14px}
+#isla h1{font-size:clamp(44px,5vw,84px);line-height:1.15}
+#isla .cuerpo{margin-top:12px}
+#isla .fondo+.velo{background:linear-gradient(to top,rgba(12,35,64,.62),rgba(12,35,64,0) 48%)}
+.tapa,.portada{display:none}
+
+/* 2 Llegada */
+#llegada .velo{background:linear-gradient(to top,rgba(12,35,64,.88),rgba(12,35,64,.5) 18%,rgba(12,35,64,0) 42%)}
+#llegada .texto{position:absolute;z-index:2;left:var(--m);bottom:40px}
+#llegada h2{font-size:clamp(56px,6.7vw,112px);line-height:1.15}
+#llegada .cuerpo{margin-top:14px}
+
+/* 3 La casa */
+#casa .cuadro{display:grid;grid-template-columns:540fr 896fr;gap:4px}
+#casa figure{position:relative;min-height:0;overflow:hidden}
+#casa figure img{position:absolute;inset:0}
+#casa .entrada img{object-position:50% 0}
+#casa .salon img{object-position:13% 50%}
+#casa .texto{position:absolute;z-index:2;left:var(--m);top:72px;width:min(27.8vw,470px);color:var(--navy)}
+#casa h2{color:inherit;font-size:clamp(52px,min(6.7vw,11.4vh),104px);line-height:1.15}
+#casa .cuerpo{font-size:18px;font-weight:600;margin-top:8px}
+
+/* 4 La terraza */
+#terraza .cuadro{display:grid;grid-template-columns:616fr 408fr 408fr;grid-template-rows:1fr 1fr;gap:4px}
+#terraza figure{position:relative;min-height:0;overflow:hidden}
+#terraza figure img{position:absolute;inset:0}
+#terraza .montaje{grid-row:1/3}
+#terraza .montaje img{object-position:50% 20%}
+#terraza .montaje .velo{background:linear-gradient(to bottom,rgba(12,35,64,.74),rgba(12,35,64,.72) 26%,rgba(12,35,64,0) 50%)}
+#terraza .video{grid-column:2/4}
+#terraza .video img{object-position:50% 100%}
+#terraza .dj img{object-position:75% 60%}
+#terraza .cerveza img{object-position:50% 30%}
+#terraza figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 14px;font-size:14px;font-weight:500;background:linear-gradient(to top,rgba(12,35,64,.88),rgba(12,35,64,.6) 45%,rgba(12,35,64,0))}
+#terraza .texto{position:absolute;z-index:2;left:var(--m);top:72px;width:min(34vw,560px)}
+#terraza h2{font-size:clamp(44px,min(5vw,8.6vh),84px)}
+#terraza .cuerpo{font-size:18px;font-weight:600;margin-top:10px}
+
+/* 5 Por qué aquí */
+#porque .fondo{left:27.4%}
+#porque .fondo img{object-position:0 50%}
+#porque .velo{background:linear-gradient(to right,var(--navy) 0,var(--navy) 27.6%,rgba(12,35,64,.86) 38%,rgba(12,35,64,.5) 48%,rgba(12,35,64,0) 60%)}
+#porque .texto{position:relative;z-index:2;width:min(58vw,840px);padding:72px 0 28px var(--m)}
+#porque h2{font-size:clamp(48px,min(5vw,8.6vh),80px);line-height:1.15}
+.cifras{list-style:none;margin-top:clamp(14px,3.4vh,34px);display:grid;gap:clamp(10px,3vh,32px)}
+.cifras li{display:grid;grid-template-columns:230px 1fr;align-items:start}
+.num{font-size:clamp(48px,min(4.5vw,7.4vh),68px);line-height:1.12;white-space:nowrap}
+.cifras p{font-size:18px;font-weight:600;line-height:1.3;padding-top:6px}
+.cifras small{display:block;font-size:14px;font-weight:450;color:var(--gris);margin-top:5px}
+.piloto{border-top:3px solid var(--sol);margin-top:clamp(16px,3.4vh,36px);padding-top:clamp(14px,2.2vh,22px);max-width:720px}
+.piloto h3{color:var(--sol);font-size:28px}
+.piloto dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
+.piloto dt{font-family:"Anton",Impact,sans-serif;font-size:24px;text-transform:uppercase;line-height:1.3}
+.piloto dd{font-size:16px;font-weight:500}
+.piloto>p{font-size:14px;color:var(--gris);margin-top:14px}
+
+/* 6 Cae la noche */
+#noche .velo{background:linear-gradient(to bottom,rgba(12,35,64,.72),rgba(12,35,64,.45) 22%,rgba(12,35,64,0) 42%)}
+#noche .texto{position:absolute;z-index:2;left:var(--m);right:var(--m);top:72px;display:flex;justify-content:space-between;gap:40px}
+#noche h2{font-size:clamp(46px,min(5.55vw,9.6vh),92px)}
+#noche .cita{width:340px;padding-top:10px}
+#noche .cuerpo{font-weight:600}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:240px;margin-top:20px;padding:0 30px;border-radius:26px;background:var(--sol);color:var(--navy);font-size:18px;font-weight:700;text-decoration:none;transition:transform .16s var(--ease),background-color .16s ease}
+.boton:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.boton:hover{background:#FFD65E}}
+.firma{font-size:16px;color:var(--gris);margin-top:16px}
+
+/* Movimiento: un solo gesto grande, la apertura de ISLA. Solo con JS y sin movimiento reducido */
+html.mo #isla{height:320vh}
+html.mo #isla .escena{position:sticky;top:0}
+html.mo .tapa{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+html.mo .portada{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+.portada img{position:absolute;left:50%;top:5.2%;width:clamp(130px,min(14vw,22vh),200px);height:auto;transform:translateX(-50%)}
+.portada b{position:absolute;right:var(--m);top:30px;font:400 24px/1.2 "Anton",Impact,sans-serif;color:var(--sol);text-transform:uppercase}
+html.mo .aparece{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.mo .aparece.ya{opacity:1;transform:none}
+@media print{html.mo #isla{height:auto}html.mo .tapa,html.mo .portada{display:none}html.mo .aparece{opacity:1;transform:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Celular y tableta vertical */
+@media (max-width:820px){
+ :root{--m:20px}
+ .hora{top:20px;font-size:20px}
+ .cuerpo{font-size:16px}
+ .legal{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:10px var(--m) 12px;line-height:1.3}
+ .legal p:last-child{text-align:left}
+ #isla .titular{top:20px;bottom:auto;right:var(--m)}
+ #isla .titular img{position:absolute;right:0;top:0;width:90px;margin:0}
+ #isla h1{font-size:clamp(38px,11.3vw,64px);line-height:1.2;margin-top:58px}
+ #isla .cuerpo{margin-top:8px}
+ #isla .fondo img{object-position:50% 100%}
+ #isla .fondo+.velo{background:linear-gradient(to bottom,rgba(12,35,64,.74) 0,rgba(12,35,64,.72) 28%,rgba(12,35,64,0) 51%)}
+ .portada b{display:none}
+ .portada img{top:3.3%}
+ #llegada .fondo img{object-position:77% 50%}
+ #llegada .velo{background:linear-gradient(to bottom,rgba(12,35,64,.92),rgba(12,35,64,0) 18%),linear-gradient(to top,rgba(12,35,64,.88),rgba(12,35,64,.6) 14%,rgba(12,35,64,0) 28%)}
+ #llegada .texto{right:var(--m);bottom:24px}
+ #llegada h2{font-size:clamp(38px,11.3vw,64px)}
+ #llegada .cuerpo{margin-top:8px}
+ #casa .cuadro{display:flex;flex-direction:column}
+ #casa .texto{position:static;width:auto;color:#fff;padding:48px var(--m) 14px}
+ #casa .hora{color:var(--sol)}
+ #casa h2{color:var(--sol);font-size:44px}
+ #casa .cuerpo{font-size:16px;font-weight:500;margin-top:6px}
+ #casa figure{flex:1 1 0;min-height:250px}
+ #casa .entrada img{object-position:50% 61%}
+ #casa .salon img{width:182%;max-width:none;height:auto;min-height:130%;left:-8%;top:-11%;bottom:auto;right:auto;object-position:0 50%}
+ #terraza .cuadro{grid-template-columns:repeat(3,1fr);grid-template-rows:484fr 206fr auto}
+ #terraza .montaje{grid-row:1;grid-column:1/4;min-height:420px}
+ #terraza .montaje img{object-position:50% 40%}
+ #terraza .montaje .velo{background:linear-gradient(to bottom,rgba(12,35,64,.76),rgba(12,35,64,.74) 25%,rgba(12,35,64,0) 52%)}
+ #terraza .video{grid-column:1}
+ #terraza .video img{object-position:62% 50%}
+ #terraza .video,#terraza .dj,#terraza .cerveza{min-height:190px}
+ #terraza .cerveza img{transform:scale(1.18);object-position:55% 0;transform-origin:50% 20%}
+ #terraza figcaption{display:none}
+ #terraza .pie{display:block!important;grid-column:1/4;padding:8px var(--m) 4px;font-size:14px;font-weight:500}
+ #terraza .texto{top:48px;right:var(--m);width:auto}
+ #terraza h2{font-size:clamp(34px,10.2vw,60px)}
+ #terraza h2 br{display:none}
+ #terraza .cuerpo{font-size:16px;margin-top:6px}
+ #porque .cuadro{display:flex;flex-direction:column}
+ #porque .fondo{position:relative;inset:auto;left:auto;height:200px}
+ #porque .fondo img{object-position:42% 60%;transform:scale(1.25)}
+ #porque .fondo{overflow:hidden}
+ #porque .velo{background:linear-gradient(to bottom,rgba(12,35,64,.6),rgba(12,35,64,0) 90px)}
+ #porque .texto{width:auto;padding:22px var(--m) 18px}
+ #porque h2{font-size:40px}
+ .cifras{gap:22px;margin-top:18px}
+ .cifras li{grid-template-columns:122px 1fr}
+ .num{font-size:36px}
+ .cifras p{font-size:14px;line-height:1.25;padding-top:2px}
+ .piloto{border-top-width:2px;margin-top:24px}
+ .piloto h3{font-size:24px}
+ .piloto dl{display:block;margin-top:12px}
+ .piloto dl div{display:grid;grid-template-columns:122px 1fr;align-items:baseline;margin-top:10px}
+ .piloto dt{font-size:20px}
+ .piloto dd{font-size:14px}
+ #noche .fondo{top:84px}
+ #noche .fondo img{object-position:50% 50%}
+ #noche .velo{background:linear-gradient(to bottom,var(--navy) 84px,rgba(12,35,64,.7) 170px,rgba(12,35,64,0) 274px)}
+ #noche .texto{position:absolute;top:50px;bottom:20px;flex-direction:column;justify-content:flex-start;gap:0}
+ #noche h2{font-size:clamp(40px,12.3vw,68px)}
+ #noche .cita{width:auto;flex:1;display:flex;flex-direction:column}
+ .boton{width:100%;margin-top:auto}
+ .firma{display:none}
+}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>
+<main>
+
+<!-- 1 ISLA -->
+<section id="isla" aria-label="Isla Corona, Guatapé">
+ <div class="escena">
+  <div class="cuadro">
+   <picture class="fondo"><source media="(max-width:820px)" srcset="img/aerea-celular.jpg"><img src="img/aerea.jpg" alt="La península del Club vista desde el aire, rodeada por el embalse" width="2560" height="1438" fetchpriority="high"></picture>
+   <div class="velo" id="velo"></div>
+   <p class="hora oscura" id="h-fin">16:30</p>
+   <div class="titular" id="titular">
+    <img src="img/corona-blanco.png" alt="Corona" width="800" height="433">
+    <h1>El punto de Corona<br class="solo-cel"> en Guatapé</h1>
+    <p class="cuerpo">Una isla de agua dulce, sobre el embalse.</p>
+   </div>
+   <svg class="tapa" id="tapa" aria-hidden="true"><path id="letras" fill="#0C2340" fill-rule="evenodd"/></svg>
+   <div class="portada" id="portada" aria-hidden="true">
+    <p class="hora">16:30</p>
+    <img src="img/corona-blanco.png" alt="" width="800" height="433">
+    <b>Isla Corona · Guatapé</b>
+   </div>
+  </div>
+  <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+ </div>
+</section>
+
+<!-- 2 SE LLEGA POR AGUA -->
+<section id="llegada"><div class="escena">
+ <div class="cuadro">
+  <div class="fondo"><img src="img/llegada.jpg" alt="Muelle de madera con una lancha y el letrero redondo Corona, Isla Guatapé" width="1344" height="756" loading="lazy"></div>
+  <div class="velo"></div>
+  <p class="hora" id="h-llegada">17:00</p>
+  <div class="texto aparece">
+   <h2>Se llega por agua</h2>
+   <p class="cuerpo">Lancha desde el malecón de Guatapé hasta el muelle del Club.</p>
+  </div>
+ </div>
+ <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+</div></section>
+
+<!-- 3 LA CASA -->
+<section id="casa"><div class="escena">
+ <div class="cuadro">
+  <p class="hora oscura">17:20</p>
+  <div class="texto aparece">
+   <h2>La casa</h2>
+   <p class="cuerpo">Limoneros en la entrada. En la barra, un zócalo para pintar con artesanos de Guatapé.</p>
+  </div>
+  <figure class="entrada"><img src="img/entrada.jpg" alt="Entrada del Club con el letrero Bliss, el letrero redondo Corona, limoneros y bancas" width="756" height="1344" loading="lazy"></figure>
+  <figure class="salon"><img src="img/salon.jpg" alt="Salón con barra azul, borde de zócalo y logo Corona, lámparas tejidas y mesas de madera" width="1344" height="756" loading="lazy"></figure>
+ </div>
+ <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+</div></section>
+
+<!-- 4 LA TERRAZA -->
+<section id="terraza"><div class="escena">
+ <div class="cuadro">
+  <p class="hora">17:45</p>
+  <div class="texto aparece">
+   <h2>La terraza<br> ya suena</h2>
+   <p class="cuerpo">El escenario ya existe. Corona le pone el color.</p>
+  </div>
+  <figure class="montaje"><img src="img/terraza.jpg" alt="La terraza del Club con cabina de DJ Corona, sombrillas, sofás y guirnaldas al atardecer" width="760" height="1344" loading="lazy"><div class="velo"></div></figure>
+  <figure class="video"><img src="img/video-terraza.jpg" alt="Público en la terraza del Club, junto a la cabina y la piscina" width="1086" height="691" loading="lazy"><figcaption>Video real del Club, julio de 2025</figcaption></figure>
+  <figure class="dj"><img src="img/video-dj.jpg" alt="Manos de un DJ sobre la consola, con el embalse detrás" width="782" height="950" loading="lazy"></figure>
+  <figure class="cerveza"><img src="img/cerveza.jpg" alt="Botella de Corona con una rodaja de limón, a contraluz" width="683" height="768" loading="lazy"><figcaption>Cerveza: foto de archivo, no es del Club</figcaption></figure>
+  <p class="pie" style="display:none">Video del Club, julio de 2025. Cerveza: foto de archivo.</p>
+ </div>
+ <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+</div></section>
+
+<!-- 5 POR QUÉ AQUÍ -->
+<section id="porque"><div class="escena">
+ <div class="cuadro">
+  <p class="hora">18:05</p>
+  <div class="fondo"><img src="img/aerea-noche.jpg" alt="La península del Club al caer la tarde" width="2200" height="1236" loading="lazy"></div>
+  <div class="velo"></div>
+  <div class="texto aparece">
+   <h2>Por qué aquí</h2>
+   <ul class="cifras">
+    <li><span class="num">2,5 M</span><p>de visitantes en Guatapé en 2025 (estimado)<small>Sec. de Turismo de Guatapé, en La Prensa Oriente, 2026</small></p></li>
+    <li><span class="num">40,9 %</span><p>de los turistas internacionales que salen de Medellín a otro destino va a Guatapé<small>Alcaldía de Medellín con datos del DANE, 2026</small></p></li>
+    <li><span class="num">68,4 %</span><p>de los visitantes se queda un solo día<small>Sec. de Turismo de Guatapé, sondeo 2026</small></p></li>
+    <li><span class="num">95 %</span><p>de ocupación hotelera en Semana Santa<small>Alcaldía de Guatapé, 2025</small></p></li>
+   </ul>
+   <div class="piloto">
+    <h3>Piloto 2027: primero una tarde</h3>
+    <dl>
+     <div><dt>Corona pone</dt><dd>Marca, producto y producción por acordar.</dd></div>
+     <div><dt>Bliss pone</dt><dd>Lugar, operación y cocina.</dd></div>
+     <div><dt>Medimos</dt><dd>Asistencia, consumo y contenido.</dd></div>
+    </dl>
+    <p>Fecha, aforo y permisos por confirmar.</p>
+   </div>
+  </div>
+ </div>
+ <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+</div></section>
+
+<!-- 6 CAE LA NOCHE -->
+<section id="noche"><div class="escena">
+ <div class="cuadro">
+  <div class="fondo"><img src="img/noche.jpg" alt="El anfiteatro del Club de noche, con faroles, guirnaldas y la marquesina Corona, Isla Guatapé encendida" width="1386" height="704" loading="lazy"></div>
+  <div class="velo"></div>
+  <p class="hora">18:30</p>
+  <div class="texto aparece">
+   <h2>Cae la noche.<br>Vengan a verla.</h2>
+   <div class="cita">
+    <p class="cuerpo">Una visita al Club para escoger el punto y la fecha.</p>
+    <a class="boton" href="mailto:sancor.mgmt@gmail.com?subject=Visita%20a%20Bliss%20-%20Isla%20Corona%20Guatap%C3%A9">Agendemos la visita</a>
+    <p class="firma">Sancor MGMT</p>
+   </div>
+  </div>
+ </div>
+ <div class="legal"><p>Propuesta de Sancor MGMT para Casa Corona. No es material oficial.</p><p>El exceso de alcohol es perjudicial para la salud.<br>Prohíbase el expendio de bebidas embriagantes a menores de edad.</p></div>
+</div></section>
+</main>
+
+<script>
+(function(){
+ var de=document.documentElement;
+ if(!de.classList.contains('mo'))return;
+ var $=function(i){return document.getElementById(i)};
+ // Letras de Anton convertidas a trazo, centradas por su tinta. "ancla" es el centro del palo de la L: por ahí se abre
+ var F={
+  pc:{ancho:1526,alto:876,ancla:[19,0],palo:[172,859],d:"M-763 430V-429H-597V430ZM-324 438Q-442 438 -494 379Q-546 321 -546 193V109H-376V216Q-376 246 -367 263Q-358 280 -336 280Q-312 280 -303 266Q-294 252 -294 221Q-294 181 -302 155Q-310 128 -329 104Q-348 80 -383 48L-460 -26Q-546 -107 -546 -212Q-546 -322 -495 -380Q-444 -437 -347 -437Q-229 -437 -180 -374Q-130 -311 -130 -183H-305V-242Q-305 -259 -315 -269Q-325 -279 -342 -279Q-363 -279 -372 -268Q-382 -256 -382 -238Q-382 -220 -372 -199Q-362 -178 -333 -151L-234 -55Q-204 -27 -179 4Q-155 36 -139 78Q-124 119 -124 180Q-124 301 -169 369Q-214 438 -324 438ZM-67 430V-429H105V284H281V430ZM307 430 390 -429H681L763 430H600L588 291H485L474 430ZM497 154H575L537 -283H530Z"},
+  cel:{ancho:830,alto:1771,ancla:[-329,452],palo:[172,859],d:"M-319 -22V-881H-153V-22ZM119 -14Q1 -14 -51 -73Q-103 -131 -103 -259V-343H67V-236Q67 -206 76 -189Q85 -172 108 -172Q131 -172 140 -186Q149 -200 149 -231Q149 -271 142 -297Q134 -324 115 -348Q95 -372 61 -404L-16 -478Q-103 -559 -103 -664Q-103 -774 -52 -832Q0 -889 96 -889Q214 -889 264 -826Q313 -763 313 -635H139V-694Q139 -711 129 -721Q119 -731 102 -731Q81 -731 72 -720Q62 -708 62 -690Q62 -672 72 -651Q82 -630 110 -603L209 -507Q239 -479 264 -448Q289 -416 304 -374Q319 -333 319 -272Q319 -151 275 -83Q230 -14 119 -14ZM-415 882V23H-243V736H-66V882ZM-41 882 42 23H333L415 882H252L240 743H137L126 882ZM149 606H227L189 169H182Z"}
+ };
+ var sec=$('isla'),tapa=$('tapa'),tr=$('letras'),por=$('portada'),tit=$('titular'),hf=$('h-fin'),f,w,h,s0,s1,cy,pend=0,ult=-1,ve=$('velo');
+ var lim=function(x){return x<0?0:x>1?1:x}, suave=function(x){x=lim(x);return x*x*(3-2*x)};
+ function medir(){
+  w=tapa.clientWidth;h=tapa.clientHeight;f=innerWidth<=820?F.cel:F.pc;
+  if(f===F.pc){s0=Math.min(.69*w/f.ancho,.685*h/f.alto);cy=h*.587}
+  else{s0=Math.min(.72*w/f.ancho,.8*h/f.alto);cy=h*.555}
+  s1=1.12*Math.max(w/f.palo[0],h/f.palo[1]);
+  tr.setAttribute('d','M-90000 -90000H90000V90000H-90000Z'+f.d);ult=-1;pintar();
+ }
+ function pintar(){
+  pend=0;
+  var r=sec.getBoundingClientRect(),p=lim(-r.top/Math.max(1,r.height-sec.firstElementChild.offsetHeight));
+  if(p===ult)return;ult=p;
+  var t=lim(p/.72),e=t*t*(3-2*t),s=s0*Math.pow(s1/s0,e),a=f.ancla;
+  // el ancla viaja desde su lugar en la palabra hasta el centro de la pantalla
+  var x=(w/2+a[0]*s0)*(1-e)+w/2*e, y=(cy+a[1]*s0)*(1-e)+h/2*e;
+  tr.setAttribute('transform','translate('+(x-a[0]*s)+' '+(y-a[1]*s)+') scale('+s+')');
+  tapa.style.visibility=t>=1?'hidden':'visible';
+  por.style.opacity=1-suave(p/.08);
+  var q=suave((p-.7)/.16);tit.style.opacity=q;tit.style.transform='translateY('+(14*(1-q))+'px)';hf.style.opacity=q;ve.style.opacity=q;
+ }
+ function pedir(){if(!pend)pend=requestAnimationFrame(pintar)}
+ addEventListener('scroll',pedir,{passive:true});addEventListener('resize',medir);medir();
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ya');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.aparece').forEach(function(n){io.observe(n)});
+ }else document.querySelectorAll('.aparece').forEach(function(n){n.classList.add('ya')});
+})();
+</script>
+<style>
+.solo-cel{display:none}
+@media (min-width:821px){#llegada .hora{color:var(--navy)}}
+@media (min-width:821px) and (max-height:840px){#terraza .montaje img{object-position:50% 62%}}
+@media (min-width:821px) and (max-width:1180px){#casa .cuadro{grid-template-columns:44fr 56fr}#casa .texto{width:calc(43vw - var(--m) - 12px)}#casa .cuerpo{font-size:16px}#terraza .cuerpo{max-width:26ch}.cifras li{grid-template-columns:180px 1fr}}
+@media (min-width:600px) and (max-width:820px){#terraza .montaje img{object-position:50% 88%}#porque .fondo{height:38vh}#porque .num{font-size:48px}.cifras li,.piloto dl div{grid-template-columns:170px 1fr}.cifras p{font-size:18px}.piloto dd{font-size:16px}}
+@media (max-height:540px) and (orientation:landscape){section:not(#isla) .escena{min-height:620px}.portada img{display:none}#isla .titular{bottom:18px}#isla .titular img{width:96px;margin-bottom:8px}}
+@media (max-width:820px){.solo-cel{display:inline}#isla #h-fin{color:var(--sol)}}
+</style>
+</body>
+</html>
